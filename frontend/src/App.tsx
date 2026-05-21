@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
-import { CreateMatch } from "./pages/CreateMatch";
+import CreateMatch from "./pages/CreateMatch";
 import MatchDetails from "./pages/MatchDetails";
 
 function App() {

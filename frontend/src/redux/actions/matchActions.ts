@@ -1,22 +1,21 @@
-import { ADD_MATCH, MARK_PAID, REMOVE_MATCH } from "../types/MatchTypes";
+import { ADD_PLAYER, CREATE_MATCH, MARK_PAID, SET_SELECTED_MATCH } from "../types/matchTypes";
 
-export const addMatch = (match: any) => {
-    return {
-        type: ADD_MATCH,
-        payload: match,
-    };
-};
+export const createMatch = (match: any) => ({
+    type: CREATE_MATCH,
+    payload: match,
+});
 
-export const removeMatch = (id: string) => {
-    return {
-        type: REMOVE_MATCH,
-        payload: id,
-    };
-};
+export const addPlayer = (player: any) => ({
+    type: ADD_PLAYER,
+    payload: player,
+});
 
-export const markPaid = (data: { matchId: string; playerId: string }) => {
-    return {
-        type: MARK_PAID,
-        payload: data,
-    };
-};
+export const markPaid = (data: any) => ({
+    type: MARK_PAID,
+    payload: data,
+});
+
+export const setSelectedMatch = (id: string) => ({
+    type: SET_SELECTED_MATCH,
+    payload: id,
+});

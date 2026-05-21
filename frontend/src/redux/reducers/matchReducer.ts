@@ -1,38 +1,39 @@
-import { ADD_MATCH, MARK_PAID, REMOVE_MATCH } from "../types/MatchTypes";
+import { ADD_PLAYER, CREATE_MATCH, MARK_PAID, SET_SELECTED_MATCH } from "../types/matchTypes";
 
 const initialState = {
     matches: [],
+    players: [],
+    selectedMatchId: null,
 };
 
 export const matchReducer = (state = initialState, action: any) => {
     switch (action.type) {
-        case ADD_MATCH:
+        case CREATE_MATCH:
             return {
                 ...state,
                 matches: [...state.matches, action.payload],
             };
 
-        case REMOVE_MATCH:
+        case ADD_PLAYER:
             return {
                 ...state,
-                matches: state.matches.filter((m: any) => m.id !== action.payload),
+                players: [...state.players, action.payload],
             };
 
         case MARK_PAID:
             return {
                 ...state,
-                matches: state.matches.map((match: any) => {
-                    if (match.id !== action.payload.matchId) return match;
+                players: state.players.map((p: any) =>
+                    p.id === action.payload.playerId
+                        ? { ...p, paid: true, method: action.payload.method }
+                        : p
+                ),
+            };
 
-                    return {
-                        ...match,
-                        players: match.players.map((p: any) =>
-                            p.id === action.payload.playerId
-                                ? { ...p, paid: true }
-                                : p
-                        ),
-                    };
-                }),
+        case SET_SELECTED_MATCH:
+            return {
+                ...state,
+                selectedMatchId: action.payload,
             };
 
         default:
